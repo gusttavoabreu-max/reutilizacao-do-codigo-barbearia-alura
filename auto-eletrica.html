@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoVolt - Auto Elétrica</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;600;700&family=Barlow+Condensed:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --amarelo: #F5C518;
+            --preto: #0A0A0A;
+            --cinza-escuro: #151515;
+            --cinza-medio: #222222;
+            --cinza-claro: #444444;
+            --branco: #F0EDE8;
+            --laranja: #E8820C;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Barlow', sans-serif;
+            background: var(--preto);
+            color: var(--branco);
+            overflow-x: hidden;
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--preto); }
+        ::-webkit-scrollbar-thumb { background: var(--amarelo); }
+
+        /* ===== HEADER ===== */
+        header {
+            background: var(--preto);
+            border-bottom: 3px solid var(--amarelo);
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .caixa {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            height: 70px;
+        }
+
+        .logo-texto {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icone {
+            width: 44px;
+            height: 44px;
+            background: var(--amarelo);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icone svg { width: 28px; height: 28px; }
+
+        .logo-nome {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2rem;
+            letter-spacing: 3px;
+            color: var(--branco);
+            line-height: 1;
+        }
+
+        .logo-nome span { color: var(--amarelo); }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 8px;
+        }
+
+        nav a {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--branco);
+            text-decoration: none;
+            padding: 8px 16px;
+            border: 1px solid transparent;
+            transition: all 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--amarelo);
+            border-color: var(--amarelo);
+        }
+
+        /* ===== HERO / BANNER ===== */
+        .hero {
+            position: relative;
+            height: 560px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(105deg, rgba(10,10,10,0.92) 45%, rgba(10,10,10,0.4) 100%),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1400' height='600'%3E%3Cdefs%3E%3CradialGradient id='glow' cx='70%25' cy='50%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%23F5C518' stop-opacity='0.15'/%3E%3Cstop offset='100%25' stop-color='%230a0a0a' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='1400' height='600' fill='%23111008'/%3E%3Crect width='1400' height='600' fill='url(%23glow)'/%3E%3Crect x='650' y='180' width='600' height='320' rx='8' fill='%231a1600' stroke='%23F5C518' stroke-width='1.5' stroke-opacity='0.3'/%3E%3Crect x='680' y='210' width='540' height='60' rx='4' fill='%23222200' stroke='%23F5C518' stroke-width='1' stroke-opacity='0.4'/%3E%3Ccircle cx='710' cy='240' r='18' fill='%23F5C518' fill-opacity='0.9'/%3E%3Ctext x='708' y='246' font-size='16' fill='%230a0a0a' font-family='monospace' font-weight='bold'%3E⚡%3C/text%3E%3Crect x='740' y='228' width='200' height='8' rx='3' fill='%23F5C518' fill-opacity='0.7'/%3E%3Crect x='740' y='244' width='140' height='6' rx='3' fill='%23F5C518' fill-opacity='0.3'/%3E%3Crect x='960' y='225' width='50' height='30' rx='4' fill='%23F5C518' fill-opacity='0.15' stroke='%23F5C518' stroke-width='1'/%3E%3Ctext x='985' y='245' font-size='10' fill='%23F5C518' text-anchor='middle' font-family='monospace'%3EOK%3C/text%3E%3Crect x='680' y='285' width='540' height='180' rx='4' fill='%23161400'/%3E%3Crect x='695' y='298' width='120' height='8' rx='2' fill='%23F5C518' fill-opacity='0.5'/%3E%3Crect x='695' y='314' width='80' height='5' rx='2' fill='%23F5C518' fill-opacity='0.2'/%3E%3Crect x='695' y='327' width='100' height='5' rx='2' fill='%23F5C518' fill-opacity='0.2'/%3E%3Crect x='695' y='340' width='60' height='5' rx='2' fill='%23F5C518' fill-opacity='0.2'/%3E%3Crect x='695' y='358' width='120' height='8' rx='2' fill='%23E8820C' fill-opacity='0.6'/%3E%3Crect x='695' y='374' width='80' height='5' rx='2' fill='%23E8820C' fill-opacity='0.3'/%3E%3Crect x='695' y='387' width='100' height='5' rx='2' fill='%23E8820C' fill-opacity='0.3'/%3E%3Ccircle cx='900' cy='370' r='60' fill='none' stroke='%23F5C518' stroke-width='2' stroke-opacity='0.2'/%3E%3Ccircle cx='900' cy='370' r='45' fill='none' stroke='%23F5C518' stroke-width='1' stroke-opacity='0.15'/%3E%3Cpath d='M860 370 A40 40 0 0 1 940 370' stroke='%23F5C518' stroke-width='3' fill='none' stroke-opacity='0.8'/%3E%3Cline x1='900' y1='370' x2='900' y2='335' stroke='%23F5C518' stroke-width='2.5' stroke-opacity='0.9'/%3E%3Ccircle cx='900' cy='370' r='5' fill='%23F5C518'/%3E%3C%2FSvg%3E") center/cover no-repeat;
+        }
+
+        .hero-content {
+            position: relative;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+            width: 100%;
+        }
+
+        .hero-tag {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--amarelo);
+            display: inline-block;
+            border: 1px solid var(--amarelo);
+            padding: 4px 12px;
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.2s forwards;
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: clamp(3.5rem, 8vw, 6.5rem);
+            line-height: 0.9;
+            letter-spacing: 2px;
+            color: var(--branco);
+            margin-bottom: 24px;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.4s forwards;
+        }
+
+        .hero h1 span {
+            color: var(--amarelo);
+            display: block;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            font-weight: 300;
+            color: rgba(240,237,232,0.75);
+            max-width: 460px;
+            line-height: 1.6;
+            margin-bottom: 32px;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.6s forwards;
+        }
+
+        .btn-hero {
+            display: inline-block;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: var(--amarelo);
+            color: var(--preto);
+            padding: 14px 32px;
+            text-decoration: none;
+            transition: background 0.2s, transform 0.2s;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.8s forwards;
+        }
+
+        .btn-hero:hover { background: var(--laranja); transform: translateY(-2px); }
+
+        .hero-badge {
+            position: absolute;
+            right: 20px;
+            bottom: 40px;
+            width: 120px;
+            height: 120px;
+            background: var(--amarelo);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--preto);
+            text-align: center;
+            font-family: 'Bebas Neue', cursive;
+            opacity: 0;
+            animation: fadeIn 0.8s 1s forwards;
+        }
+
+        .hero-badge .num { font-size: 2.5rem; line-height: 1; }
+        .hero-badge .txt { font-size: 0.6rem; letter-spacing: 1px; }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(28px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; } to { opacity: 1; }
+        }
+
+        /* ===== SECTION BASE ===== */
+        section { padding: 80px 20px; }
+        .container { max-width: 1100px; margin: 0 auto; }
+
+        .titulo-secao {
+            font-family: 'Bebas Neue', cursive;
+            font-size: clamp(2.2rem, 5vw, 3.8rem);
+            letter-spacing: 3px;
+            color: var(--branco);
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .titulo-secao span { color: var(--amarelo); }
+
+        .subtitulo-secao {
+            text-align: center;
+            color: rgba(240,237,232,0.55);
+            font-size: 1rem;
+            font-weight: 300;
+            margin-bottom: 56px;
+        }
+
+        .divisor {
+            width: 60px;
+            height: 4px;
+            background: var(--amarelo);
+            margin: 0 auto 16px;
+        }
+
+        /* ===== SOBRE ===== */
+        #home { background: var(--cinza-escuro); }
+
+        .sobre-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .sobre-img-wrap {
+            position: relative;
+        }
+
+        .sobre-img-wrap::before {
+            content: '';
+            position: absolute;
+            top: -12px;
+            left: -12px;
+            right: 12px;
+            bottom: 12px;
+            border: 2px solid var(--amarelo);
+            z-index: 0;
+        }
+
+        .sobre-img {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            height: 360px;
+            object-fit: cover;
+            display: block;
+            background: #1a1a1a;
+        }
+
+        .sobre-texto h2 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2.8rem;
+            letter-spacing: 2px;
+            color: var(--branco);
+            margin-bottom: 8px;
+        }
+
+        .sobre-texto h2 span { color: var(--amarelo); }
+
+        .sobre-texto p {
+            color: rgba(240,237,232,0.72);
+            line-height: 1.75;
+            margin-bottom: 16px;
+            font-size: 0.97rem;
+        }
+
+        .missao-box {
+            border-left: 4px solid var(--amarelo);
+            padding: 14px 20px;
+            background: rgba(245,197,24,0.07);
+            margin: 20px 0;
+            font-style: italic;
+            color: var(--branco);
+            font-size: 1rem;
+        }
+
+        .stats {
+            display: flex;
+            gap: 24px;
+            margin-top: 28px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-num {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2.4rem;
+            color: var(--amarelo);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.72rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: rgba(240,237,232,0.5);
+        }
+
+        /* ===== MAPA ===== */
+        .mapa-section {
+            background: var(--preto);
+        }
+
+        .mapa-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .mapa-info h3 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2rem;
+            color: var(--amarelo);
+            margin-bottom: 20px;
+        }
+
+        .mapa-item {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 18px;
+            align-items: flex-start;
+        }
+
+        .mapa-item-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--amarelo);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .mapa-item-icon svg { width: 18px; height: 18px; }
+
+        .mapa-item-text strong {
+            display: block;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: rgba(240,237,232,0.45);
+            margin-bottom: 2px;
+        }
+
+        .mapa-item-text span {
+            font-size: 0.97rem;
+            color: var(--branco);
+        }
+
+        .mapa-iframe {
+            border: 2px solid var(--cinza-medio);
+            display: block;
+        }
+
+        /* ===== BENEFÍCIOS ===== */
+        .beneficios-section { background: var(--cinza-escuro); }
+
+        .beneficios-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .beneficio-card {
+            background: var(--cinza-medio);
+            border: 1px solid rgba(245,197,24,0.15);
+            padding: 28px 24px;
+            transition: border-color 0.3s, transform 0.3s;
+        }
+
+        .beneficio-card:hover {
+            border-color: var(--amarelo);
+            transform: translateY(-4px);
+        }
+
+        .beneficio-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(245,197,24,0.12);
+            border: 1.5px solid var(--amarelo);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        .beneficio-icon svg { width: 22px; height: 22px; stroke: var(--amarelo); }
+
+        .beneficio-card h4 {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--branco);
+            margin-bottom: 8px;
+        }
+
+        .beneficio-card p {
+            font-size: 0.88rem;
+            color: rgba(240,237,232,0.55);
+            line-height: 1.6;
+        }
+
+        /* ===== SERVIÇOS ===== */
+        #servicos { background: var(--preto); }
+
+        .servicos-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .servico-card {
+            border: 2px solid var(--cinza-medio);
+            overflow: hidden;
+            transition: border-color 0.3s;
+            position: relative;
+        }
+
+        .servico-card:hover { border-color: var(--amarelo); }
+
+        .servico-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            background: var(--cinza-medio);
+        }
+
+        /* Diagnóstico com scanner OBD */
+        .servico-img-1 { background: #1c1c1c; }
+        /* Motor / injeção eletrônica */
+        .servico-img-2 { background: #1c1c1c; }
+        /* Painel elétrico / airbag interior */
+        .servico-img-3 { background: #1c1c1c; }
+
+        .servico-body {
+            padding: 22px 20px;
+            background: var(--cinza-escuro);
+        }
+
+        .servico-body h3 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.7rem;
+            letter-spacing: 1.5px;
+            color: var(--branco);
+            margin-bottom: 6px;
+        }
+
+        .servico-body p {
+            font-size: 0.88rem;
+            color: rgba(240,237,232,0.55);
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+
+        .servico-preco {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2rem;
+            color: var(--amarelo);
+            letter-spacing: 1px;
+        }
+
+        .servico-preco small {
+            font-family: 'Barlow', sans-serif;
+            font-size: 0.75rem;
+            color: rgba(240,237,232,0.4);
+            font-weight: 400;
+            letter-spacing: 0;
+            margin-left: 4px;
+        }
+
+        .servico-tag {
+            position: absolute;
+            top: 14px;
+            right: 0;
+            background: var(--amarelo);
+            color: var(--preto);
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 4px 12px;
+        }
+
+        /* ===== CONTATO ===== */
+        #contato { background: var(--cinza-escuro); }
+
+        .contato-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 60px;
+        }
+
+        .form-label {
+            display: block;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 0.78rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--amarelo);
+            margin-bottom: 8px;
+        }
+
+        .input-padrao {
+            display: block;
+            width: 100%;
+            background: var(--cinza-medio);
+            border: 1.5px solid var(--cinza-claro);
+            color: var(--branco);
+            padding: 12px 16px;
+            font-family: 'Barlow', sans-serif;
+            font-size: 0.97rem;
+            margin-bottom: 20px;
+            transition: border-color 0.2s;
+            outline: none;
+        }
+
+        .input-padrao:focus { border-color: var(--amarelo); }
+
+        .input-padrao::placeholder { color: rgba(240,237,232,0.3); }
+
+        textarea.input-padrao { resize: vertical; min-height: 120px; }
+
+        fieldset {
+            border: none;
+            margin-bottom: 20px;
+        }
+
+        legend {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 0.78rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--amarelo);
+            margin-bottom: 12px;
+        }
+
+        .radio-group { display: flex; gap: 20px; flex-wrap: wrap; }
+
+        .radio-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            color: rgba(240,237,232,0.8);
+        }
+
+        input[type="radio"], input[type="checkbox"] { accent-color: var(--amarelo); }
+
+        select.input-padrao { cursor: pointer; }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.88rem;
+            color: rgba(240,237,232,0.65);
+            margin-bottom: 24px;
+            cursor: pointer;
+        }
+
+        .btn-enviar {
+            display: inline-block;
+            font-family: 'Barlow Condensed', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            background: var(--amarelo);
+            color: var(--preto);
+            padding: 16px 36px;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .btn-enviar:hover { background: var(--laranja); transform: translateY(-2px); }
+
+        /* Horários */
+        .horarios-box h3 {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.8rem;
+            letter-spacing: 2px;
+            color: var(--amarelo);
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: var(--amarelo);
+            color: var(--preto);
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 12px 16px;
+            text-align: left;
+        }
+
+        td {
+            padding: 14px 16px;
+            font-size: 0.92rem;
+            border-bottom: 1px solid var(--cinza-medio);
+            color: rgba(240,237,232,0.8);
+        }
+
+        tr:hover td { background: rgba(245,197,24,0.05); }
+
+        .status-aberto {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-family: 'Barlow Condensed', sans-serif;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            background: rgba(245,197,24,0.15);
+            color: var(--amarelo);
+            padding: 2px 8px;
+            border: 1px solid rgba(245,197,24,0.3);
+            margin-left: 8px;
+        }
+
+        .emergencia-box {
+            margin-top: 28px;
+            background: rgba(245,197,24,0.08);
+            border: 1px solid rgba(245,197,24,0.25);
+            padding: 18px 20px;
+        }
+
+        .emergencia-box p {
+            font-size: 0.88rem;
+            color: rgba(240,237,232,0.7);
+            line-height: 1.6;
+        }
+
+        .emergencia-box strong {
+            color: var(--amarelo);
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 1rem;
+            letter-spacing: 1px;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--preto);
+            border-top: 3px solid var(--amarelo);
+            padding: 48px 20px;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2.5rem;
+            letter-spacing: 4px;
+            margin-bottom: 12px;
+        }
+
+        .footer-logo span { color: var(--amarelo); }
+
+        .footer-slogan {
+            font-size: 0.82rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: rgba(240,237,232,0.35);
+            margin-bottom: 28px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            list-style: none;
+            margin-bottom: 28px;
+        }
+
+        .footer-links a {
+            font-size: 0.8rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: rgba(240,237,232,0.45);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover { color: var(--amarelo); }
+
+        .footer-copy {
+            font-size: 0.78rem;
+            color: rgba(240,237,232,0.25);
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid var(--cinza-medio);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .sobre-grid, .contato-grid, .mapa-grid { grid-template-columns: 1fr; }
+            .servicos-grid, .beneficios-grid { grid-template-columns: 1fr 1fr; }
+            .hero { height: auto; padding: 80px 0; }
+            .caixa { flex-wrap: wrap; height: auto; padding: 16px 20px; }
+            nav ul { gap: 4px; flex-wrap: wrap; margin-top: 8px; }
+            .hero-badge { display: none; }
+        }
+
+        @media (max-width: 480px) {
+            .servicos-grid, .beneficios-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="caixa">
+            <div class="logo-texto">
+                <div class="logo-icone">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                    </svg>
+                </div>
+                <span class="logo-nome">AUTO<span>VOLT</span></span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#servicos">Serviços</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <div class="hero" id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <span class="hero-tag">⚡ Especialistas em elétrica automotiva</span>
+            <h1>DIAGNÓSTICO<span>PRECISO.</span></h1>
+            <p>Resolução rápida de falhas elétricas, injeção eletrônica, air bag e rastreadores. Atendemos todas as marcas e modelos.</p>
+            <a href="#servicos" class="btn-hero">Ver Serviços</a>
+        </div>
+        <div class="hero-badge">
+            <span class="num">12+</span>
+            <span class="txt">anos de experiência</span>
+        </div>
+    </div>
+
+    <!-- SOBRE -->
+    <section id="home">
+        <div class="container">
+            <div class="sobre-grid">
+                <div class="sobre-img-wrap">
+                    <svg class="sobre-img" viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:360px;display:block;">
+                        <defs>
+                            <linearGradient id="sbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f0d00"/><stop offset="100%" stop-color="#1a1500"/></linearGradient>
+                            <radialGradient id="sl" cx="60%" cy="35%" r="55%"><stop offset="0%" stop-color="#F5C518" stop-opacity="0.2"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></radialGradient>
+                        </defs>
+                        <rect width="560" height="360" fill="url(#sbg)"/>
+                        <rect width="560" height="360" fill="url(#sl)"/>
+                        <!-- Floor -->
+                        <rect x="0" y="290" width="560" height="70" fill="#0d0c00"/>
+                        <line x1="0" y1="290" x2="560" y2="290" stroke="#F5C518" stroke-width="1" stroke-opacity="0.3"/>
+                        <!-- Wall shelves background -->
+                        <rect x="0" y="0" width="130" height="290" fill="#111000"/>
+                        <line x1="130" y1="0" x2="130" y2="290" stroke="#F5C518" stroke-width="1" stroke-opacity="0.2"/>
+                        <!-- Shelf 1 -->
+                        <rect x="10" y="60" width="110" height="8" rx="2" fill="#1e1b00" stroke="#F5C518" stroke-width="1" stroke-opacity="0.4"/>
+                        <rect x="15" y="40" width="22" height="20" rx="2" fill="#F5C518" fill-opacity="0.15" stroke="#F5C518" stroke-width="1" stroke-opacity="0.5"/>
+                        <rect x="42" y="43" width="18" height="17" rx="2" fill="#E8820C" fill-opacity="0.2" stroke="#E8820C" stroke-width="1" stroke-opacity="0.5"/>
+                        <rect x="65" y="38" width="25" height="22" rx="2" fill="#F5C518" fill-opacity="0.1" stroke="#F5C518" stroke-width="1" stroke-opacity="0.4"/>
+                        <rect x="95" y="44" width="20" height="16" rx="2" fill="#888" fill-opacity="0.2" stroke="#888" stroke-width="1" stroke-opacity="0.4"/>
+                        <!-- Shelf 2 -->
+                        <rect x="10" y="130" width="110" height="8" rx="2" fill="#1e1b00" stroke="#F5C518" stroke-width="1" stroke-opacity="0.4"/>
+                        <rect x="12" y="108" width="30" height="22" rx="3" fill="#1a1a00" stroke="#F5C518" stroke-width="1.5" stroke-opacity="0.6"/>
+                        <text x="20" y="123" font-size="8" fill="#F5C518" font-family="monospace">VOLT</text>
+                        <rect x="50" y="112" width="22" height="18" rx="2" fill="#00220a" stroke="#00ff44" stroke-width="1" stroke-opacity="0.5"/>
+                        <rect x="80" y="110" width="38" height="20" rx="2" fill="#1a0000" stroke="#ff4400" stroke-width="1" stroke-opacity="0.5"/>
+                        <!-- Tool hanging -->
+                        <line x1="25" y1="200" x2="25" y2="240" stroke="#888" stroke-width="2"/>
+                        <ellipse cx="25" cy="245" rx="8" ry="12" fill="#444" stroke="#888" stroke-width="1"/>
+                        <line x1="55" y1="195" x2="55" y2="235" stroke="#888" stroke-width="2"/>
+                        <rect x="47" y="235" width="16" height="20" rx="2" fill="#333" stroke="#888" stroke-width="1"/>
+                        <line x1="85" y1="198" x2="85" y2="242" stroke="#888" stroke-width="2"/>
+                        <path d="M78 242 L92 242 L95 255 L75 255 Z" fill="#2a2a00" stroke="#F5C518" stroke-width="1" stroke-opacity="0.4"/>
+                        <!-- Car (side view) -->
+                        <path d="M150 240 Q190 195 270 188 L390 186 Q450 188 480 210 L510 235 L510 270 L150 270 Z" fill="#1a1800" stroke="#F5C518" stroke-width="1.5" stroke-opacity="0.5"/>
+                        <path d="M270 188 L280 218 L400 218 L415 188 Z" fill="#051515" stroke="#F5C518" stroke-width="1" stroke-opacity="0.35"/>
+                        <!-- Car headlight glow -->
+                        <circle cx="160" cy="242" r="10" fill="#F5C518" fill-opacity="0.6"/>
+                        <circle cx="160" cy="242" r="6" fill="#fff" fill-opacity="0.9"/>
+                        <!-- Car wheel left -->
+                        <circle cx="215" cy="272" r="26" fill="#0d0d00" stroke="#F5C518" stroke-width="2" stroke-opacity="0.5"/>
+                        <circle cx="215" cy="272" r="15" fill="#161400" stroke="#F5C518" stroke-width="1" stroke-opacity="0.3"/>
+                        <circle cx="215" cy="272" r="5" fill="#F5C518" fill-opacity="0.6"/>
+                        <!-- spokes -->
+                        <line x1="215" y1="258" x2="215" y2="286" stroke="#F5C518" stroke-width="1" stroke-opacity="0.4"/>
+                        <line x1="201" y1="272" x2="229" y2="272" stroke="#F5C518" stroke-width="1" stroke-opacity="0.4"/>
+                        <!-- Car wheel right -->
+                        <circle cx="450" cy="272" r="26" fill="#0d0d00" stroke="#F5C518" stroke-width="2" stroke-opacity="0.5"/>
+                        <circle cx="450" cy="272" r="15" fill="#161400" stroke="#F5C518" stroke-width="1" stroke-opacity="0.3"/>
+                        <circle cx="450" cy="272" r="5" fill="#F5C518" fill-opacity="0.6"/>
+                        <line x1="450" y1="258" x2="450" y2="286" stroke="#F5C518" stroke-width="1" stroke-opacity="0.4"/>
+                        <line x1="436" y1="272" x2="464" y2="272" stroke="#F5C518" stroke-width="1" stroke-opacity="0.4"/>
+                        <!-- Open hood -->
+                        <path d="M260 188 L255 148 L420 142 L420 186 Z" fill="#141200" stroke="#F5C518" stroke-width="1.5" stroke-opacity="0.5"/>
+                        <!-- Engine compartment -->
+                        <rect x="268" y="152" width="140" height="32" rx="3" fill="#0a0900"/>
+                        <rect x="275" y="157" width="28" height="20" rx="2" fill="#F5C518" fill-opacity="0.12" stroke="#F5C518" stroke-width="1" stroke-opacity="0.5"/>
+                        <rect x="310" y="157" width="28" height="20" rx="2" fill="#F5C518" fill-opacity="0.12" stroke="#F5C518" stroke-width="1" stroke-opacity="0.5"/>
+                        <rect x="345" y="157" width="28" height="20" rx="2" fill="#F5C518" fill-opacity="0.12" stroke="#F5C518" stroke-width="1" stroke-opacity="0.5"/>
+                        <rect x="380" y="157" width="20" height="20" rx="2" fill="#E8820C" fill-opacity="0.2" stroke="#E8820C" stroke-width="1" stroke-opacity="0.5"/>
+                        <!-- Mechanic person -->
+                        <!-- Body -->
+                        <rect x="338" y="175" width="44" height="60" rx="8" fill="#1a3515"/>
+                        <rect x="338" y="183" width="44" height="6" fill="#F5C518" fill-opacity="0.5"/>
+                        <!-- Head -->
+                        <circle cx="360" cy="158" r="20" fill="#c8983a"/>
+                        <!-- Hard hat -->
+                        <ellipse cx="360" cy="148" rx="23" ry="11" fill="#F5C518" fill-opacity="0.9"/>
+                        <rect x="337" y="148" width="46" height="7" rx="2" fill="#e0b010"/>
+                        <!-- Eyes -->
+                        <circle cx="353" cy="157" r="3" fill="#111"/>
+                        <circle cx="367" cy="157" r="3" fill="#111"/>
+                        <!-- Arms -->
+                        <path d="M338 190 Q310 205 295 215" stroke="#c8983a" stroke-width="11" stroke-linecap="round" fill="none"/>
+                        <path d="M382 190 Q400 215 405 240" stroke="#c8983a" stroke-width="11" stroke-linecap="round" fill="none"/>
+                        <!-- Multimeter in hand -->
+                        <rect x="278" y="208" width="40" height="26" rx="3" fill="#111" stroke="#F5C518" stroke-width="1.5"/>
+                        <rect x="282" y="212" width="28" height="12" rx="2" fill="#001a00"/>
+                        <text x="284" y="221" font-size="7" fill="#00ff66" font-family="monospace">12.6V</text>
+                        <circle cx="310" cy="227" r="4" fill="#F5C518" fill-opacity="0.3" stroke="#F5C518" stroke-width="1"/>
+                        <!-- Cable from multimeter to engine -->
+                        <path d="M298 208 Q298 190 320 183" stroke="#ff2200" stroke-width="1.5" fill="none" stroke-dasharray="3,2"/>
+                        <path d="M300 208 Q300 190 325 183" stroke="#222" stroke-width="1.5" fill="none" stroke-dasharray="3,2"/>
+                        <!-- Legs -->
+                        <rect x="342" y="233" width="16" height="50" rx="5" fill="#1a3515"/>
+                        <rect x="364" y="233" width="16" height="50" rx="5" fill="#1a3515"/>
+                        <ellipse cx="350" cy="285" rx="13" ry="6" fill="#111"/>
+                        <ellipse cx="372" cy="285" rx="13" ry="6" fill="#111"/>
+                        <!-- Glow sparks near engine -->
+                        <circle cx="289" cy="162" r="3" fill="#F5C518"/>
+                        <circle cx="320" cy="158" r="2" fill="#fff" fill-opacity="0.9"/>
+                        <circle cx="355" cy="161" r="2.5" fill="#E8820C"/>
+                        <circle cx="387" cy="159" r="2" fill="#F5C518" fill-opacity="0.7"/>
+                    </svg>
+                </div>
+                <div class="sobre-texto">
+                    <h2>SOBRE A <span>AUTOVOLT</span></h2>
+                    <p>Localizada no coração de Curitiba, a <strong>AutoVolt Auto Elétrica</strong> oferece ao mercado o que há de mais avançado em diagnóstico e reparos elétricos automotivos. Fundada em 2012, já atendemos mais de 15 mil veículos com excelência.</p>
+                    <div class="missao-box">
+                        "Nossa missão é devolver segurança e confiança ao seu veículo, com agilidade e transparência em cada diagnóstico."
+                    </div>
+                    <p>Contamos com equipamentos de scanner de última geração e profissionais certificados pelas principais montadoras do mercado nacional.</p>
+                    <div class="stats">
+                        <div class="stat">
+                            <div class="stat-num">15K+</div>
+                            <div class="stat-label">Veículos atendidos</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-num">98%</div>
+                            <div class="stat-label">Satisfação</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-num">12</div>
+                            <div class="stat-label">Anos no mercado</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAPA -->
+    <section class="mapa-section">
+        <div class="container">
+            <div class="divisor"></div>
+            <h2 class="titulo-secao">ONDE <span>ESTAMOS</span></h2>
+            <p class="subtitulo-secao">Fácil acesso, estacionamento gratuito no local</p>
+            <div class="mapa-grid">
+                <div class="mapa-info">
+                    <h3>INFORMAÇÕES</h3>
+                    <div class="mapa-item">
+                        <div class="mapa-item-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        </div>
+                        <div class="mapa-item-text">
+                            <strong>Endereço</strong>
+                            <span>Av. Marechal Floriano, 1500 — Rebouças, Curitiba / PR</span>
+                        </div>
+                    </div>
+                    <div class="mapa-item">
+                        <div class="mapa-item-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.62 3.41 2 2 0 0 1 3.6 1.24h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.78a16 16 0 0 0 5.93 5.93l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.5 16.9z"/></svg>
+                        </div>
+                        <div class="mapa-item-text">
+                            <strong>Telefone / WhatsApp</strong>
+                            <span>(41) 99999-0001</span>
+                        </div>
+                    </div>
+                    <div class="mapa-item">
+                        <div class="mapa-item-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        </div>
+                        <div class="mapa-item-text">
+                            <strong>Horário de Funcionamento</strong>
+                            <span>Seg–Sex: 08h às 18h · Sáb: 08h às 13h</span>
+                        </div>
+                    </div>
+                </div>
+                <svg viewBox="0 0 620 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:320px;display:block;border:2px solid #222;">
+                    <defs>
+                        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#0a0a0a"/>
+                            <stop offset="100%" stop-color="#1a1610"/>
+                        </linearGradient>
+                        <linearGradient id="asphalt" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#111"/>
+                            <stop offset="100%" stop-color="#0a0a0a"/>
+                        </linearGradient>
+                        <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#1c1c14"/>
+                            <stop offset="100%" stop-color="#141410"/>
+                        </linearGradient>
+                        <linearGradient id="garagedoor" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#1a1a1a"/>
+                            <stop offset="100%" stop-color="#111"/>
+                        </linearGradient>
+                        <radialGradient id="lampglow" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#F5C518" stop-opacity="0.5"/>
+                            <stop offset="100%" stop-color="#F5C518" stop-opacity="0"/>
+                        </radialGradient>
+                        <radialGradient id="lampin" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#ffe47a"/>
+                            <stop offset="100%" stop-color="#F5C518"/>
+                        </radialGradient>
+                        <filter id="glow-filter">
+                            <feGaussianBlur stdDeviation="4" result="blur"/>
+                            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                        </filter>
+                    </defs>
+
+                    <!-- SKY -->
+                    <rect width="620" height="320" fill="url(#sky)"/>
+
+                    <!-- STARS -->
+                    <circle cx="50" cy="20" r="1" fill="#F5C518" opacity="0.4"/>
+                    <circle cx="120" cy="35" r="1.2" fill="#fff" opacity="0.3"/>
+                    <circle cx="200" cy="15" r="1" fill="#fff" opacity="0.25"/>
+                    <circle cx="310" cy="25" r="0.8" fill="#F5C518" opacity="0.3"/>
+                    <circle cx="430" cy="18" r="1" fill="#fff" opacity="0.2"/>
+                    <circle cx="520" cy="30" r="1.2" fill="#F5C518" opacity="0.35"/>
+                    <circle cx="580" cy="12" r="0.8" fill="#fff" opacity="0.3"/>
+
+                    <!-- SIDEWALK -->
+                    <rect x="0" y="255" width="620" height="65" fill="url(#asphalt)"/>
+                    <rect x="0" y="255" width="620" height="3" fill="#F5C518" opacity="0.15"/>
+                    <!-- sidewalk lines -->
+                    <line x1="0" y1="270" x2="620" y2="270" stroke="#1e1e1e" stroke-width="1"/>
+                    <line x1="0" y1="285" x2="620" y2="285" stroke="#1e1e1e" stroke-width="1"/>
+                    <!-- road markings -->
+                    <rect x="60" y="295" width="40" height="6" rx="1" fill="#F5C518" opacity="0.25"/>
+                    <rect x="130" y="295" width="40" height="6" rx="1" fill="#F5C518" opacity="0.25"/>
+                    <rect x="200" y="295" width="40" height="6" rx="1" fill="#F5C518" opacity="0.25"/>
+
+                    <!-- BUILDING MAIN WALL -->
+                    <rect x="40" y="60" width="540" height="198" fill="url(#wall)" rx="2"/>
+                    <rect x="40" y="60" width="540" height="4" fill="#F5C518" opacity="0.5"/>
+
+                    <!-- ROOF EDGE -->
+                    <rect x="30" y="50" width="560" height="14" rx="2" fill="#1e1c10" stroke="#F5C518" stroke-width="1.5" stroke-opacity="0.6"/>
+                    <!-- ROOF DETAIL -->
+                    <rect x="30" y="44" width="560" height="8" rx="1" fill="#F5C518" opacity="0.08"/>
+
+                    <!-- FASCIA SIGN BOARD -->
+                    <rect x="100" y="70" width="420" height="58" rx="4" fill="#0a0900" stroke="#F5C518" stroke-width="2"/>
+                    <!-- Sign glow effect -->
+                    <rect x="102" y="72" width="416" height="54" rx="3" fill="#F5C518" opacity="0.04"/>
+                    <!-- Lightning bolt icon on sign -->
+                    <polygon points="198,84 188,104 196,104 186,122 204,98 195,98 206,84" fill="#F5C518" opacity="0.9"/>
+                    <!-- Sign text AUTO -->
+                    <text x="218" y="96" font-family="Arial Black, sans-serif" font-size="20" font-weight="900" fill="#F5C518" letter-spacing="6">AUTO</text>
+                    <!-- Sign text VOLT -->
+                    <text x="218" y="118" font-family="Arial Black, sans-serif" font-size="20" font-weight="900" fill="#fff" letter-spacing="6" opacity="0.9">VOLT</text>
+                    <!-- Sign subtitle -->
+                    <text x="310" y="119" font-family="Arial, sans-serif" font-size="7" fill="#F5C518" opacity="0.6" text-anchor="middle" letter-spacing="3">AUTO ELÉTRICA</text>
+
+                    <!-- LEFT STRIP DECORATION -->
+                    <rect x="40" y="64" width="55" height="190" fill="#111" opacity="0.5"/>
+                    <rect x="88" y="64" width="3" fill="#F5C518" opacity="0.3" height="190"/>
+
+                    <!-- RIGHT STRIP DECORATION -->
+                    <rect x="525" y="64" width="55" height="190" fill="#111" opacity="0.5"/>
+                    <rect x="525" y="64" width="3" fill="#F5C518" opacity="0.3" height="190"/>
+
+                    <!-- GARAGE DOOR LEFT -->
+                    <rect x="55" y="150" width="120" height="108" rx="3" fill="url(#garagedoor)" stroke="#F5C518" stroke-width="1.5" stroke-opacity="0.5"/>
+                    <!-- garage door panels -->
+                    <line x1="55" y1="172" x2="175" y2="172" stroke="#F5C518" stroke-width="0.5" stroke-opacity="0.2"/>
+                    <line x1="55" y1="194" x2="175" y2="194" stroke="#F5C518" stroke-width="0.5" stroke-opacity="0.2"/>
+                    <line x1="55" y1="216" x2="175" y2="216" stroke="#F5C518" stroke-width="0.5" stroke-opacity="0.2"/>
+                    <line x1="55" y1="238" x2="175" y2="238" stroke="#F5C518" stroke-width="0.5" stroke-opacity="0.2"/>
+                    <!-- garage door handle -->
+                    <rect x="105" y="200" width="30" height="5" rx="2" fill="#F5C518" opacity="0.5"/>
+                    <!-- garage door window strip -->
+                    <rect x="60" y="155" width="110" height="12" rx="2" fill="#0e1a1a" stroke="#1a3535" stroke-width="1"/>
+                    <!-- car inside garage hint -->
+                    <path d="M68 240 Q90 218 118 215 L148 215 Q164 218 170 228 L170 258 L68 258 Z" fill="#0d0d0d" stroke="#2a2a2a" stroke-width="1"/>
+                    <circle cx="85" cy="258" r="10" fill="#111" stroke="#F5C518" stroke-width="1" stroke-opacity="0.3"/>
+                    <circle cx="153" cy="258" r="10" fill="#111" stroke="#F5C518" stroke-width="1" stroke-opacity="0.3"/>
+
+                    <!-- GARAGE DOOR RIGHT -->
+                    <rect x="445" y="150" width="120" height="108" rx="3" fill="url(#garagedoor)" stroke="#F5C518" stroke-width="1.5" stroke-opacity="0.5"/>
+                    <line x1="445" y1="172" x2="565" y2="172" stroke="#F5C518" stroke-width="0.5" stroke-opacity="0.2"/>
+                    <line x1="445" y1="194" x2="565" y2="194" stroke="#F5C518" stroke-width="0.5" stroke-opacity="0.2"/>
+                    <line x1="445" y1="216" x2="565" y2="216" stroke="#F5C518" stroke-width="0.5" stroke-opacity="0.2"/>
+                    <line x1="445" y1="238" x2="565" y2="238" stroke="#F5C518" stroke-width="0.5" stroke-opacity="0.2"/>
+                    <rect x="490" y="200" width="30" height="5" rx="2" fill="#F5C518" opacity="0.5"/>
+                    <rect x="450" y="155" width="110" height="12" rx="2" fill="#0e1a1a" stroke="#1a3535" stroke-width="1"/>
+
+                    <!-- ENTRANCE DOOR CENTER -->
+                    <rect x="270" y="170" width="80" height="88" rx="3" fill="#0a0a00" stroke="#F5C518" stroke-width="1.5" stroke-opacity="0.7"/>
+                    <!-- door glass panels -->
+                    <rect x="275" y="175" width="32" height="45" rx="2" fill="#0a1a1a" stroke="#1a3535" stroke-width="1"/>
+                    <rect x="313" y="175" width="32" height="45" rx="2" fill="#0a1a1a" stroke="#1a3535" stroke-width="1"/>
+                    <!-- door handles -->
+                    <rect x="304" y="228" width="12" height="3" rx="1" fill="#F5C518" opacity="0.7"/>
+                    <!-- door step -->
+                    <rect x="264" y="256" width="92" height="6" rx="1" fill="#1e1c10" stroke="#F5C518" stroke-width="0.5" stroke-opacity="0.4"/>
+
+                    <!-- WINDOW LEFT -->
+                    <rect x="110" y="90" width="110" height="50" rx="2" fill="#061212" stroke="#F5C518" stroke-width="1" stroke-opacity="0.4"/>
+                    <line x1="165" y1="90" x2="165" y2="140" stroke="#F5C518" stroke-width="0.5" stroke-opacity="0.3"/>
+                    <!-- window reflection -->
+                    <rect x="114" y="94" width="20" height="42" rx="1" fill="#F5C518" opacity="0.03"/>
+
+                    <!-- WINDOW RIGHT -->
+                    <rect x="400" y="90" width="110" height="50" rx="2" fill="#061212" stroke="#F5C518" stroke-width="1" stroke-opacity="0.4"/>
+                    <line x1="455" y1="90" x2="455" y2="140" stroke="#F5C518" stroke-width="0.5" stroke-opacity="0.3"/>
+                    <rect x="404" y="94" width="20" height="42" rx="1" fill="#F5C518" opacity="0.03"/>
+
+                    <!-- LAMP POST LEFT -->
+                    <rect x="18" y="100" width="5" height="158" fill="#222"/>
+                    <rect x="15" y="97" width="11" height="6" rx="2" fill="#333"/>
+                    <ellipse cx="20" cy="155" rx="22" ry="22" fill="url(#lampglow)"/>
+                    <circle cx="20" cy="155" r="6" fill="url(#lampin)" filter="url(#glow-filter)"/>
+
+                    <!-- LAMP POST RIGHT -->
+                    <rect x="597" y="100" width="5" height="158" fill="#222"/>
+                    <rect x="594" y="97" width="11" height="6" rx="2" fill="#333"/>
+                    <ellipse cx="600" cy="155" rx="22" ry="22" fill="url(#lampglow)"/>
+                    <circle cx="600" cy="155" r="6" fill="url(#lampin)" filter="url(#glow-filter)"/>
+
+                    <!-- LIGHT BEAM from lamps onto building -->
+                    <path d="M20 160 L60 255 L0 255 Z" fill="#F5C518" opacity="0.03"/>
+                    <path d="M600 160 L560 255 L620 255 L620 255 Z" fill="#F5C518" opacity="0.03"/>
+
+                    <!-- PAVEMENT REFLECTION -->
+                    <ellipse cx="310" cy="290" rx="200" ry="10" fill="#F5C518" opacity="0.04"/>
+
+                    <!-- SMALL CAR parked in front -->
+                    <path d="M380 238 Q400 220 430 218 L490 218 Q510 220 520 232 L524 248 L376 248 Z" fill="#111" stroke="#2a2a2a" stroke-width="1.5"/>
+                    <path d="M405 218 L410 238 L495 238 L498 218 Z" fill="#061818" stroke="#1a3535" stroke-width="1"/>
+                    <circle cx="400" cy="249" r="11" fill="#0d0d0d" stroke="#F5C518" stroke-width="1.5" stroke-opacity="0.4"/>
+                    <circle cx="400" cy="249" r="5" fill="#F5C518" opacity="0.3"/>
+                    <circle cx="503" cy="249" r="11" fill="#0d0d0d" stroke="#F5C518" stroke-width="1.5" stroke-opacity="0.4"/>
+                    <circle cx="503" cy="249" r="5" fill="#F5C518" opacity="0.3"/>
+                    <!-- car headlights -->
+                    <ellipse cx="522" cy="234" rx="5" ry="4" fill="#F5C518" opacity="0.7"/>
+                    <ellipse cx="522" cy="234" rx="12" ry="8" fill="#F5C518" opacity="0.06"/>
+
+                    <!-- ADDRESS PLATE on wall -->
+                    <rect x="192" y="148" width="90" height="18" rx="3" fill="#F5C518" opacity="0.9"/>
+                    <text x="237" y="161" font-family="Arial, sans-serif" font-size="9" fill="#0a0a00" text-anchor="middle" font-weight="bold" letter-spacing="1">Av. Marechal, 1500</text>
+
+                    <!-- OPEN sign -->
+                    <rect x="338" y="148" width="44" height="18" rx="3" fill="#003300" stroke="#00cc44" stroke-width="1.5"/>
+                    <text x="360" y="161" font-family="Arial, sans-serif" font-size="10" fill="#00ff55" text-anchor="middle" font-weight="bold">ABERTO</text>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- BENEFÍCIOS -->
+    <section class="beneficios-section">
+        <div class="container">
+            <div class="divisor"></div>
+            <h2 class="titulo-secao">POR QUE <span>ESCOLHER A AUTOVOLT?</span></h2>
+            <p class="subtitulo-secao">Diferenciais que fazem a diferença no dia a dia</p>
+            <div class="beneficios-grid">
+                <div class="beneficio-card">
+                    <div class="beneficio-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2v-4M9 21H5a2 2 0 0 1-2-2v-4m0 0h18"/></svg>
+                    </div>
+                    <h4>Scanner Multimarcas</h4>
+                    <p>Diagnóstico computadorizado com equipamentos de última geração para todas as marcas e modelos.</p>
+                </div>
+                <div class="beneficio-card">
+                    <div class="beneficio-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <h4>Garantia nos Serviços</h4>
+                    <p>Todos os serviços executados possuem garantia por escrito. Sua tranquilidade é nossa prioridade.</p>
+                </div>
+                <div class="beneficio-card">
+                    <div class="beneficio-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    </div>
+                    <h4>Atendimento Ágil</h4>
+                    <p>Diagnóstico expresso em até 1 hora. Sabemos que seu tempo é valioso.</p>
+                </div>
+                <div class="beneficio-card">
+                    <div class="beneficio-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    </div>
+                    <h4>Orçamento Grátis</h4>
+                    <p>Orçamento sem compromisso. Transparência total antes de qualquer aprovação de serviço.</p>
+                </div>
+                <div class="beneficio-card">
+                    <div class="beneficio-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    </div>
+                    <h4>Equipe Certificada</h4>
+                    <p>Técnicos com treinamento contínuo e certificações nas principais montadoras do Brasil.</p>
+                </div>
+                <div class="beneficio-card">
+                    <div class="beneficio-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    </div>
+                    <h4>Peças Originais</h4>
+                    <p>Utilizamos somente peças originais ou de primeira linha, com nota fiscal e garantia do fabricante.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr>
+
+    <!-- SERVIÇOS -->
+    <section id="servicos">
+        <div class="container">
+            <div class="divisor"></div>
+            <h2 class="titulo-secao">NOSSOS <span>SERVIÇOS</span></h2>
+            <p class="subtitulo-secao">Soluções completas em elétrica automotiva</p>
+            <div class="servicos-grid">
+                <div class="servico-card">
+                    <svg class="servico-img servico-img-1" viewBox="0 0 480 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:200px;display:block;">
+                        <defs>
+                            <linearGradient id="d1bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#080800"/><stop offset="100%" stop-color="#151200"/></linearGradient>
+                            <radialGradient id="d1glow" cx="55%" cy="50%" r="45%"><stop offset="0%" stop-color="#F5C518" stop-opacity="0.2"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></radialGradient>
+                        </defs>
+                        <rect width="480" height="200" fill="url(#d1bg)"/>
+                        <rect width="480" height="200" fill="url(#d1glow)"/>
+                        <!-- Laptop/tablet scanner -->
+                        <rect x="50" y="35" width="200" height="130" rx="6" fill="#0d0c00" stroke="#F5C518" stroke-width="2"/>
+                        <rect x="58" y="43" width="184" height="106" rx="3" fill="#001200"/>
+                        <!-- Screen content - diagnostic readout -->
+                        <rect x="62" y="47" width="176" height="14" rx="2" fill="#002200"/>
+                        <text x="70" y="58" font-size="8" fill="#00ff88" font-family="monospace" font-weight="bold">▶ AUTOVOLT SCAN v3.2</text>
+                        <rect x="62" y="65" width="80" height="8" rx="1" fill="#F5C518" fill-opacity="0.15"/>
+                        <text x="65" y="72" font-size="7" fill="#F5C518" font-family="monospace">ECU STATUS:</text>
+                        <text x="140" y="72" font-size="7" fill="#00ff88" font-family="monospace">OK</text>
+                        <rect x="62" y="77" width="176" height="1" fill="#F5C518" fill-opacity="0.2"/>
+                        <text x="65" y="88" font-size="7" fill="#aaa" font-family="monospace">P0300 MISFIRE CYL1</text>
+                        <rect x="218" y="83" width="18" height="8" rx="2" fill="#ff2200" fill-opacity="0.7"/>
+                        <text x="219" y="90" font-size="6" fill="#fff" font-family="monospace">ERR</text>
+                        <text x="65" y="100" font-size="7" fill="#aaa" font-family="monospace">P0171 LEAN MIXTURE</text>
+                        <rect x="218" y="95" width="18" height="8" rx="2" fill="#ff8800" fill-opacity="0.7"/>
+                        <text x="220" y="102" font-size="6" fill="#fff" font-family="monospace">WRN</text>
+                        <text x="65" y="112" font-size="7" fill="#aaa" font-family="monospace">O2 SENSOR B1</text>
+                        <rect x="218" y="107" width="18" height="8" rx="2" fill="#00aa44" fill-opacity="0.7"/>
+                        <text x="219" y="114" font-size="6" fill="#fff" font-family="monospace">OK</text>
+                        <text x="65" y="124" font-size="7" fill="#aaa" font-family="monospace">BATTERY: 12.4V</text>
+                        <rect x="62" y="129" width="176" height="1" fill="#F5C518" fill-opacity="0.2"/>
+                        <rect x="65" y="133" width="60" height="10" rx="2" fill="#F5C518" fill-opacity="0.9"/>
+                        <text x="72" y="141" font-size="7" fill="#000" font-family="monospace" font-weight="bold">CLEAR DTC</text>
+                        <rect x="132" y="133" width="50" height="10" rx="2" fill="#1a3520" stroke="#00ff44" stroke-width="1"/>
+                        <text x="136" y="141" font-size="7" fill="#00ff44" font-family="monospace">LIVE DATA</text>
+                        <!-- OBD port connector -->
+                        <rect x="280" y="80" width="80" height="50" rx="4" fill="#111" stroke="#F5C518" stroke-width="1.5"/>
+                        <rect x="285" y="86" width="70" height="36" rx="2" fill="#0a0800"/>
+                        <!-- OBD pins -->
+                        <circle cx="295" cy="96" r="2.5" fill="#888"/>
+                        <circle cx="305" cy="96" r="2.5" fill="#888"/>
+                        <circle cx="315" cy="96" r="2.5" fill="#888"/>
+                        <circle cx="325" cy="96" r="2.5" fill="#888"/>
+                        <circle cx="335" cy="96" r="2.5" fill="#888"/>
+                        <circle cx="345" cy="96" r="2.5" fill="#888"/>
+                        <circle cx="295" cy="108" r="2.5" fill="#888"/>
+                        <circle cx="305" cy="108" r="2.5" fill="#F5C518" fill-opacity="0.8"/>
+                        <circle cx="315" cy="108" r="2.5" fill="#888"/>
+                        <circle cx="325" cy="108" r="2.5" fill="#888"/>
+                        <circle cx="335" cy="108" r="2.5" fill="#F5C518" fill-opacity="0.8"/>
+                        <circle cx="345" cy="108" r="2.5" fill="#888"/>
+                        <text x="288" y="122" font-size="7" fill="#F5C518" font-family="monospace">OBD-II PORT</text>
+                        <!-- Cable connecting laptop to OBD -->
+                        <path d="M250 100 Q265 100 280 105" stroke="#F5C518" stroke-width="2.5" fill="none" stroke-opacity="0.8"/>
+                        <circle cx="252" cy="100" r="4" fill="#F5C518" fill-opacity="0.5"/>
+                        <!-- LED indicator -->
+                        <circle cx="380" cy="75" r="8" fill="#00ff44" fill-opacity="0.8"/>
+                        <circle cx="380" cy="75" r="4" fill="#00ff88"/>
+                        <text x="370" y="95" font-size="8" fill="#00ff88" font-family="monospace">LINK</text>
+                        <!-- Car dashboard hint -->
+                        <path d="M380 110 Q420 95 460 100 L460 160 L380 160 Z" fill="#0a0800" stroke="#F5C518" stroke-width="1" stroke-opacity="0.3"/>
+                        <circle cx="410" cy="135" r="20" fill="none" stroke="#F5C518" stroke-width="1.5" stroke-opacity="0.5"/>
+                        <circle cx="410" cy="135" r="14" fill="none" stroke="#F5C518" stroke-width="1" stroke-opacity="0.3"/>
+                        <line x1="410" y1="135" x2="418" y2="120" stroke="#F5C518" stroke-width="2" stroke-opacity="0.8"/>
+                        <circle cx="410" cy="135" r="3" fill="#F5C518" fill-opacity="0.8"/>
+                        <!-- bottom laptop stand -->
+                        <rect x="120" y="165" width="60" height="6" rx="2" fill="#1a1800" stroke="#F5C518" stroke-width="1" stroke-opacity="0.3"/>
+                    </svg>
+                    <div class="servico-body">
+                        <h3>Diagnóstico Eletrônico</h3>
+                        <p>Leitura e interpretação de falhas com scanner de última geração. Identificamos o problema com precisão.</p>
+                        <div class="servico-preco">A partir de R$ 80<small>/ diagnóstico</small></div>
+                    </div>
+                    <span class="servico-tag">Mais Procurado</span>
+                </div>
+                <div class="servico-card">
+                    <svg class="servico-img servico-img-2" viewBox="0 0 480 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:200px;display:block;">
+                        <defs>
+                            <linearGradient id="d2bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#060810"/><stop offset="100%" stop-color="#0d1020"/></linearGradient>
+                            <radialGradient id="d2glow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#E8820C" stop-opacity="0.2"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></radialGradient>
+                        </defs>
+                        <rect width="480" height="200" fill="url(#d2bg)"/>
+                        <rect width="480" height="200" fill="url(#d2glow)"/>
+                        <!-- Engine block base -->
+                        <rect x="60" y="70" width="360" height="90" rx="6" fill="#0f0f08" stroke="#F5C518" stroke-width="1.5" stroke-opacity="0.5"/>
+                        <!-- Cylinder heads -->
+                        <rect x="75" y="55" width="55" height="70" rx="4" fill="#141410" stroke="#F5C518" stroke-width="1" stroke-opacity="0.4"/>
+                        <rect x="145" y="55" width="55" height="70" rx="4" fill="#141410" stroke="#F5C518" stroke-width="1" stroke-opacity="0.4"/>
+                        <rect x="215" y="55" width="55" height="70" rx="4" fill="#141410" stroke="#F5C518" stroke-width="1" stroke-opacity="0.4"/>
+                        <rect x="285" y="55" width="55" height="70" rx="4" fill="#141410" stroke="#F5C518" stroke-width="1" stroke-opacity="0.4"/>
+                        <!-- Fuel rail -->
+                        <rect x="68" y="48" width="338" height="12" rx="5" fill="#1a1000" stroke="#E8820C" stroke-width="2" stroke-opacity="0.9"/>
+                        <text x="110" y="58" font-size="8" fill="#E8820C" font-family="monospace" font-weight="bold">FUEL RAIL ▸ 3.8 BAR</text>
+                        <!-- Injectors -->
+                        <rect x="92" y="58" width="10" height="22" rx="3" fill="#E8820C" fill-opacity="0.8"/>
+                        <circle cx="97" cy="80" r="4" fill="#ff6600" fill-opacity="0.9"/>
+                        <rect x="162" y="58" width="10" height="22" rx="3" fill="#E8820C" fill-opacity="0.8"/>
+                        <circle cx="167" cy="80" r="4" fill="#ff6600" fill-opacity="0.9"/>
+                        <rect x="232" y="58" width="10" height="22" rx="3" fill="#E8820C" fill-opacity="0.8"/>
+                        <circle cx="237" cy="80" r="4" fill="#ff6600" fill-opacity="0.9"/>
+                        <rect x="302" y="58" width="10" height="22" rx="3" fill="#E8820C" fill-opacity="0.8"/>
+                        <circle cx="307" cy="80" r="4" fill="#ff6600" fill-opacity="0.9"/>
+                        <!-- Intake manifold pipes -->
+                        <path d="M97 84 Q97 110 90 125" stroke="#888" stroke-width="6" fill="none" stroke-linecap="round"/>
+                        <path d="M167 84 Q167 110 162 125" stroke="#888" stroke-width="6" fill="none" stroke-linecap="round"/>
+                        <path d="M237 84 Q237 110 233 125" stroke="#888" stroke-width="6" fill="none" stroke-linecap="round"/>
+                        <path d="M307 84 Q307 110 303 125" stroke="#888" stroke-width="6" fill="none" stroke-linecap="round"/>
+                        <!-- Spark plug wires -->
+                        <line x1="102" y1="62" x2="102" y2="42" stroke="#ff0000" stroke-width="2"/>
+                        <line x1="172" y1="62" x2="172" y2="42" stroke="#ff0000" stroke-width="2"/>
+                        <line x1="242" y1="62" x2="242" y2="42" stroke="#ff0000" stroke-width="2"/>
+                        <line x1="312" y1="62" x2="312" y2="42" stroke="#ff0000" stroke-width="2"/>
+                        <!-- Spark plug tops -->
+                        <rect x="97" y="36" width="10" height="8" rx="2" fill="#444" stroke="#888" stroke-width="1"/>
+                        <rect x="167" y="36" width="10" height="8" rx="2" fill="#444" stroke="#888" stroke-width="1"/>
+                        <rect x="237" y="36" width="10" height="8" rx="2" fill="#444" stroke="#888" stroke-width="1"/>
+                        <rect x="307" y="36" width="10" height="8" rx="2" fill="#444" stroke="#888" stroke-width="1"/>
+                        <!-- Throttle body -->
+                        <rect x="380" y="60" width="65" height="55" rx="6" fill="#111" stroke="#F5C518" stroke-width="1.5" stroke-opacity="0.6"/>
+                        <circle cx="412" cy="87" r="22" fill="#0a0a00" stroke="#F5C518" stroke-width="1.5" stroke-opacity="0.5"/>
+                        <line x1="390" y1="87" x2="434" y2="87" stroke="#F5C518" stroke-width="3" stroke-opacity="0.7" transform="rotate(-25,412,87)"/>
+                        <text x="382" y="128" font-size="7" fill="#F5C518" font-family="monospace">THROTTLE</text>
+                        <!-- Wiring harness -->
+                        <path d="M60 140 Q40 155 30 170" stroke="#444" stroke-width="8" fill="none" stroke-linecap="round"/>
+                        <path d="M420 140 Q445 155 460 170" stroke="#444" stroke-width="8" fill="none" stroke-linecap="round"/>
+                        <!-- ECU box hint -->
+                        <rect x="170" y="148" width="140" height="38" rx="4" fill="#0a0a00" stroke="#F5C518" stroke-width="1.5" stroke-opacity="0.5"/>
+                        <text x="190" y="163" font-size="8" fill="#F5C518" font-family="monospace" font-weight="bold">ECU MÓDULO</text>
+                        <text x="182" y="178" font-size="7" fill="#00ff88" font-family="monospace">STATUS: OPERACIONAL</text>
+                        <!-- Fuel spray glow effect -->
+                        <ellipse cx="97" cy="84" rx="6" ry="3" fill="#E8820C" fill-opacity="0.4"/>
+                        <ellipse cx="167" cy="84" rx="6" ry="3" fill="#E8820C" fill-opacity="0.4"/>
+                        <ellipse cx="237" cy="84" rx="6" ry="3" fill="#E8820C" fill-opacity="0.4"/>
+                        <ellipse cx="307" cy="84" rx="6" ry="3" fill="#E8820C" fill-opacity="0.4"/>
+                    </svg>
+                    <div class="servico-body">
+                        <h3>Injeção Eletrônica</h3>
+                        <p>Revisão completa do sistema de injeção: bicos, sensores, bomba de combustível e mais.</p>
+                        <div class="servico-preco">A partir de R$ 150<small>/ revisão</small></div>
+                    </div>
+                </div>
+                <div class="servico-card">
+                    <svg class="servico-img servico-img-3" viewBox="0 0 480 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:200px;display:block;">
+                        <defs>
+                            <linearGradient id="d3bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#080808"/><stop offset="100%" stop-color="#101018"/></linearGradient>
+                            <radialGradient id="d3g1" cx="30%" cy="50%" r="40%"><stop offset="0%" stop-color="#F5C518" stop-opacity="0.15"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></radialGradient>
+                            <radialGradient id="d3g2" cx="75%" cy="50%" r="40%"><stop offset="0%" stop-color="#0066ff" stop-opacity="0.12"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></radialGradient>
+                        </defs>
+                        <rect width="480" height="200" fill="url(#d3bg)"/>
+                        <rect width="480" height="200" fill="url(#d3g1)"/>
+                        <rect width="480" height="200" fill="url(#d3g2)"/>
+                        <!-- Steering wheel with airbag -->
+                        <circle cx="140" cy="105" r="75" fill="none" stroke="#F5C518" stroke-width="2.5" stroke-opacity="0.5"/>
+                        <circle cx="140" cy="105" r="55" fill="none" stroke="#F5C518" stroke-width="1" stroke-opacity="0.25"/>
+                        <!-- Spokes -->
+                        <line x1="140" y1="50" x2="140" y2="80" stroke="#555" stroke-width="8" stroke-linecap="round"/>
+                        <line x1="90" y1="148" x2="108" y2="128" stroke="#555" stroke-width="8" stroke-linecap="round"/>
+                        <line x1="190" y1="148" x2="172" y2="128" stroke="#555" stroke-width="8" stroke-linecap="round"/>
+                        <!-- Center airbag pad -->
+                        <rect x="112" y="80" width="56" height="48" rx="10" fill="#111" stroke="#F5C518" stroke-width="1.5" stroke-opacity="0.6"/>
+                        <text x="122" y="97" font-size="7" fill="#F5C518" font-family="Arial" font-weight="bold">AIR</text>
+                        <text x="120" y="108" font-size="7" fill="#F5C518" font-family="Arial" font-weight="bold">BAG</text>
+                        <!-- Airbag symbol -->
+                        <circle cx="140" cy="118" r="8" fill="none" stroke="#F5C518" stroke-width="1.5" stroke-opacity="0.7"/>
+                        <path d="M136 114 Q140 108 144 114" stroke="#F5C518" stroke-width="1.5" fill="none" stroke-opacity="0.7"/>
+                        <!-- Label -->
+                        <text x="80" y="195" font-size="9" fill="#F5C518" font-family="Arial" font-weight="bold" text-anchor="middle">AIR BAG</text>
+                        <!-- Divider -->
+                        <line x1="240" y1="20" x2="240" y2="180" stroke="#F5C518" stroke-width="1" stroke-opacity="0.2" stroke-dasharray="4,4"/>
+                        <!-- GPS Tracker device -->
+                        <rect x="275" y="55" width="130" height="80" rx="8" fill="#0a0a12" stroke="#4488ff" stroke-width="2"/>
+                        <rect x="283" y="63" width="114" height="50" rx="4" fill="#001030"/>
+                        <!-- Map display on tracker -->
+                        <line x1="283" y1="75" x2="397" y2="75" stroke="#4488ff" stroke-width="0.5" stroke-opacity="0.3"/>
+                        <line x1="283" y1="87" x2="397" y2="87" stroke="#4488ff" stroke-width="0.5" stroke-opacity="0.3"/>
+                        <line x1="283" y1="99" x2="397" y2="99" stroke="#4488ff" stroke-width="0.5" stroke-opacity="0.3"/>
+                        <line x1="310" y1="63" x2="310" y2="113" stroke="#4488ff" stroke-width="0.5" stroke-opacity="0.3"/>
+                        <line x1="340" y1="63" x2="340" y2="113" stroke="#4488ff" stroke-width="0.5" stroke-opacity="0.3"/>
+                        <line x1="370" y1="63" x2="370" y2="113" stroke="#4488ff" stroke-width="0.5" stroke-opacity="0.3"/>
+                        <!-- Route on map -->
+                        <path d="M295 105 Q305 90 318 88 Q332 86 342 78 Q355 70 368 73" stroke="#4488ff" stroke-width="2" fill="none" stroke-opacity="0.9"/>
+                        <!-- Current position dot -->
+                        <circle cx="342" cy="78" r="5" fill="#4488ff" fill-opacity="0.9"/>
+                        <circle cx="342" cy="78" r="9" fill="none" stroke="#4488ff" stroke-width="1.5" stroke-opacity="0.4"/>
+                        <!-- Origin dot -->
+                        <circle cx="295" cy="105" r="4" fill="#00ff88" fill-opacity="0.9"/>
+                        <!-- Destination dot -->
+                        <circle cx="368" cy="73" r="4" fill="#ff4444" fill-opacity="0.9"/>
+                        <!-- Tracker bottom info -->
+                        <rect x="283" y="117" width="52" height="10" rx="2" fill="#4488ff" fill-opacity="0.2"/>
+                        <text x="287" y="125" font-size="7" fill="#4488ff" font-family="monospace">GPS ATIVO</text>
+                        <rect x="342" y="117" width="52" height="10" rx="2" fill="#00ff88" fill-opacity="0.1"/>
+                        <text x="346" y="125" font-size="7" fill="#00ff88" font-family="monospace">LINK: OK</text>
+                        <!-- Signal waves from GPS -->
+                        <path d="M340 42 Q360 35 380 42" stroke="#4488ff" stroke-width="1.5" fill="none" stroke-opacity="0.6"/>
+                        <path d="M332 34 Q360 22 388 34" stroke="#4488ff" stroke-width="1.5" fill="none" stroke-opacity="0.4"/>
+                        <path d="M325 26 Q360 10 395 26" stroke="#4488ff" stroke-width="1" fill="none" stroke-opacity="0.25"/>
+                        <line x1="360" y1="42" x2="360" y2="55" stroke="#4488ff" stroke-width="1.5" stroke-opacity="0.6"/>
+                        <!-- Satellite icon hint -->
+                        <circle cx="360" cy="18" r="6" fill="none" stroke="#4488ff" stroke-width="1.5" stroke-opacity="0.5"/>
+                        <line x1="354" y1="18" x2="366" y2="18" stroke="#4488ff" stroke-width="1.5" stroke-opacity="0.5"/>
+                        <line x1="360" y1="12" x2="360" y2="24" stroke="#4488ff" stroke-width="1.5" stroke-opacity="0.5"/>
+                        <!-- Label -->
+                        <text x="340" y="160" font-size="9" fill="#4488ff" font-family="Arial" font-weight="bold" text-anchor="middle">RASTREADOR GPS</text>
+                    </svg>
+                    <div class="servico-body">
+                        <h3>Air Bag & Rastreador</h3>
+                        <p>Instalação, manutenção e revisão de sistemas de air bag e rastreadores veiculares homologados.</p>
+                        <div class="servico-preco">Consulte<small>/ sob orçamento</small></div>
+                    </div>
+                    <span class="servico-tag">Novo</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr>
+
+    <!-- CONTATO -->
+    <section id="contato">
+        <div class="container">
+            <div class="divisor"></div>
+            <h2 class="titulo-secao">FALE <span>CONOSCO</span></h2>
+            <p class="subtitulo-secao">Envie sua mensagem ou solicite um orçamento</p>
+            <div class="contato-grid">
+                <form>
+                    <fieldset>
+                        <label class="form-label" for="nome-sobrenome">Nome Completo</label>
+                        <input type="text" id="nome-sobrenome" class="input-padrao" placeholder="Seu nome completo" required>
+
+                        <label class="form-label" for="telefone">Telefone / WhatsApp</label>
+                        <input type="tel" id="telefone" class="input-padrao" placeholder="(41) 99999-0000" required>
+
+                        <label class="form-label" for="email">E-mail</label>
+                        <input type="email" id="email" class="input-padrao" placeholder="seuemail@dominio.com" required>
+
+                        <label class="form-label" for="veiculo">Veículo (Marca / Modelo / Ano)</label>
+                        <input type="text" id="veiculo" class="input-padrao" placeholder="Ex: VW Gol 2019" required>
+
+                        <label class="form-label" for="mensagem">Descreva o Problema</label>
+                        <textarea id="mensagem" class="input-padrao" placeholder="Relate o que está acontecendo com seu veículo..." required></textarea>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Como prefere nosso retorno?</legend>
+                        <div class="radio-group">
+                            <label><input type="radio" name="contato" value="whatsapp" checked> WhatsApp</label>
+                            <label><input type="radio" name="contato" value="telefone"> Telefone</label>
+                            <label><input type="radio" name="contato" value="email"> E-mail</label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Melhor horário para contato</legend>
+                        <select class="input-padrao">
+                            <option>Manhã (08h – 12h)</option>
+                            <option>Tarde (12h – 17h)</option>
+                            <option>Qualquer horário</option>
+                        </select>
+                    </fieldset>
+
+                    <label class="checkbox-label">
+                        <input type="checkbox" checked>
+                        Quero receber promoções e dicas de manutenção por e-mail
+                    </label>
+
+                    <button type="submit" class="btn-enviar">⚡ Enviar Mensagem</button>
+                </form>
+
+                <div class="horarios-box">
+                    <h3>HORÁRIOS DE ATENDIMENTO</h3>
+                    <table>
+                        <thead>
+                            <tr><th>Dia</th><th>Horário</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Segunda-feira <span class="status-aberto">Aberto</span></td>
+                                <td>08h às 18h</td>
+                            </tr>
+                            <tr>
+                                <td>Terça-feira <span class="status-aberto">Aberto</span></td>
+                                <td>08h às 18h</td>
+                            </tr>
+                            <tr>
+                                <td>Quarta-feira <span class="status-aberto">Aberto</span></td>
+                                <td>08h às 18h</td>
+                            </tr>
+                            <tr>
+                                <td>Quinta-feira <span class="status-aberto">Aberto</span></td>
+                                <td>08h às 18h</td>
+                            </tr>
+                            <tr>
+                                <td>Sexta-feira <span class="status-aberto">Aberto</span></td>
+                                <td>08h às 18h</td>
+                            </tr>
+                            <tr>
+                                <td>Sábado</td>
+                                <td>08h às 13h</td>
+                            </tr>
+                            <tr>
+                                <td>Domingo</td>
+                                <td>Fechado</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="emergencia-box">
+                        <p><strong>⚡ EMERGÊNCIAS</strong><br>
+                        Para panes elétricas urgentes, entre em contato pelo WhatsApp fora do horário comercial. Atendemos mediante disponibilidade.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-logo">AUTO<span>VOLT</span></div>
+        <p class="footer-slogan">Especialistas em elétrica automotiva · Curitiba – PR</p>
+        <ul class="footer-links">
+            <li><a href="#home">Início</a></li>
+            <li><a href="#servicos">Serviços</a></li>
+            <li><a href="#contato">Contato</a></li>
+        </ul>
+        <p class="footer-copy">&copy; 2024 AutoVolt Auto Elétrica — Todos os direitos reservados</p>
+    </footer>
+
+</body>
+</html>
